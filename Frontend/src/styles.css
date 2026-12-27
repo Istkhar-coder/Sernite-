@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #102a43;
+  --color-teal: #086c9b;
+  --color-mint: #d9f3f5;
+  --color-surface: #f4f9fc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    background: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    color: var(--color-ink);
+    background: var(--color-mint);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(8 108 155 / 55%);
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .hero-glow {
+    background: linear-gradient(120deg, #102a43 0%, #0d5278 60%, #086c9b 100%);
+  }
+
+  .hero-glow::before {
+    position: absolute;
+    top: -12rem;
+    right: -9rem;
+    width: 38rem;
+    height: 38rem;
+    border: 1px solid rgb(217 243 245 / 22%);
+    border-radius: 9999px;
+    background: radial-gradient(circle at center, rgb(217 243 245 / 18%), transparent 68%);
+    content: "";
+    pointer-events: none;
+  }
+}
