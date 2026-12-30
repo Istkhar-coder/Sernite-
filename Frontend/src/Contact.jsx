@@ -1,60 +1,110 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createInquiry } from './features/inquiries/services/inquiryApi';
 
 const empty = { name: '', email: '', phone: '', subject: '', message: '' };
+
+const nextSteps = [
+  ['01', 'Share the context', 'Tell us what you are trying to build or improve.'],
+  ['02', 'We review the details', 'The team can understand your goals and constraints.'],
+  ['03', 'Discuss a direction', 'Explore practical next steps for your project.'],
+];
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState('idle');
+  const [feedback, setFeedback] = useState('');
 
-  async function submit(e) {
-    e.preventDefault();
+  async function submit(event) {
+    event.preventDefault();
     setStatus('loading');
+    setFeedback('');
+
     try {
-      const res = await fetch('http://localhost:5000/api/contacts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error();
+      await createInquiry(form);
       setForm(empty);
       setStatus('success');
-    } catch {
+      setFeedback('Your message was sent. Thank you for getting in touch.');
+    } catch (error) {
       setStatus('error');
+      setFeedback(error.message);
+    }
+  }
+
+  function updateForm(event) {
+    const { name, value } = event.target;
+    setForm(current => ({ ...current, [name]: value }));
+    if (status === 'success' || status === 'error') {
+      setStatus('idle');
+      setFeedback('');
     }
   }
 
   return (
-    <section className="px-[5%] py-16 md:py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Let’s work together</p>
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Contact us</h1>
-          <p className="max-w-md text-lg leading-relaxed text-slate-600">Tell us a little about your project and our team will be in touch.</p>
+    <section className="contact-page px-[5%] py-14 md:py-20">
+      <div className="contact-page__layout mx-auto max-w-7xl">
+        <div className="contact-page__intro">
+          <p className="home-kicker">Let&apos;s work together</p>
+          <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">Tell us what you&apos;re looking to solve.</h1>
+          <p className="contact-page__lead">Share a little about your goals, your users, or the challenge in front of your team. We&apos;ll use the context to start a useful conversation.</p>
+
+          <div className="contact-next-steps">
+            <p className="contact-next-steps__label">What happens next</p>
+            <ol>
+              {nextSteps.map(([number, title, description]) => (
+                <li key={number}>
+                  <span>{number}</span>
+                  <div><strong>{title}</strong><p>{description}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <nav className="contact-page__links" aria-label="Explore Sernite">
+            <Link to="/services">Explore services <span aria-hidden="true">&rarr;</span></Link>
+            <Link to="/portfolio">View portfolio concepts <span aria-hidden="true">&rarr;</span></Link>
+          </nav>
         </div>
-        <form className="grid gap-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm md:p-8" onSubmit={submit}>
-        {Object.keys(empty).map(key => {
-          const Field = key === 'message' ? 'textarea' : 'input';
-          return (
-            <label className="grid gap-2 font-medium capitalize" key={key}>{key}
-              <Field
-                className="w-full rounded-lg border border-slate-300 bg-surface px-3 py-2.5 font-normal outline-none transition placeholder:text-slate-400 focus:border-teal focus:bg-white focus:ring-4 focus:ring-teal/10"
-                required
-                type={key === 'email' ? 'email' : key === 'phone' ? 'tel' : undefined}
-                rows={key === 'message' ? 5 : undefined}
-                value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />
+
+        <form className="contact-form contact-page__form" onSubmit={submit}>
+          <div className="contact-form__heading">
+            <p className="home-kicker">Project enquiry</p>
+            <h2>Start a conversation</h2>
+            <p>Fields marked <span aria-hidden="true">*</span> are required.</p>
+          </div>
+
+          <div className="contact-form__grid">
+            <label>
+              <span>Name <b aria-hidden="true">*</b></span>
+              <input autoComplete="name" name="name" onChange={updateForm} required value={form.name} />
             </label>
-          );
-        })}
-        <button
-          className="w-fit rounded-lg bg-teal px-5 py-3 font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
-          disabled={status === 'loading'}
-        >
-          {status === 'loading' ? 'Sending…' : 'Send message'}
-        </button>
-        <p className="text-sm text-slate-600" role="status">
-          {status === 'success' && 'Message sent. We will get back to you.'}
-          {status === 'error' && 'Message not sent. Please try again.'}
-        </p>
+            <label>
+              <span>Email <b aria-hidden="true">*</b></span>
+              <input autoComplete="email" name="email" onChange={updateForm} required type="email" value={form.email} />
+            </label>
+            <label>
+              <span>Phone <b aria-hidden="true">*</b></span>
+              <input autoComplete="tel" name="phone" onChange={updateForm} required type="tel" value={form.phone} />
+            </label>
+            <label>
+              <span>What can we help with? <b aria-hidden="true">*</b></span>
+              <input name="subject" onChange={updateForm} required value={form.subject} />
+            </label>
+            <label className="contact-form__wide">
+              <span>Project details <b aria-hidden="true">*</b></span>
+              <textarea name="message" onChange={updateForm} required rows={5} value={form.message} />
+            </label>
+          </div>
+
+          <button className="home-button home-button--bright" disabled={status === 'loading'} type="submit">
+            {status === 'loading' ? 'Sending…' : 'Send enquiry'}
+            {status !== 'loading' && <span aria-hidden="true">&rarr;</span>}
+          </button>
+          {feedback && (
+            <p className={`contact-form__feedback contact-form__feedback--${status}`} role={status === 'error' ? 'alert' : 'status'}>
+              {feedback}
+            </p>
+          )}
         </form>
       </div>
     </section>

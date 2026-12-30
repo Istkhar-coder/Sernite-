@@ -1,111 +1,248 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
+*{
+  padding: 0;
   margin: 0;
 }
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+html {
+  scroll-behavior: smooth;
+}
+.about-hero__orb {
+  will-change: transform;
+}
+.about-value,
+.about-purpose__card,
+.about-workflow__step,
+.about-audience {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.about-audience__tags span {
+  transition: transform 0.3s ease;
+  cursor: default;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.about-cta__links a {
+  transition: color 0.3s ease;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.about-cta__links a span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+
+
+.services-hero__glow {
+  will-change: transform;
+}
+
+.services-overview,
+.service-card,
+.services-cta,
+.service-detail-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.service-card__icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.services-overview__stages li {
+  transition: transform 0.3s ease;
+}
+
+.services-cta a {
+  transition: all 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-p {
-  margin: 0;
+
+
+/* ==================================
+   PORTFOLIO ANIMATION ENHANCEMENTS
+================================== */
+
+/* Hero background */
+.portfolio-hero__orb {
+  will-change: transform;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Portfolio cards */
+.portfolio-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.portfolio-card__cover {
+  overflow: hidden;
+}
+
+/* Project visual marks */
+.portfolio-card__visual-mark {
+  will-change: transform;
+}
+
+/* Technology tags */
+.portfolio-card__capabilities span,
+.portfolio-card__stack div span {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Related service link */
+.portfolio-card__link {
+  transition: color 0.3s ease;
+}
+
+.portfolio-card__link span {
+  transition: transform 0.3s ease;
+}
+
+/* Filter buttons */
+.portfolio-filter {
+  position: relative;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Smooth page navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+.blog-hero__orb {
+  will-change: transform;
+}
+
+.blog-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.blog-card__visual {
+  overflow: hidden;
+}
+
+.blog-card__visual > div {
+  will-change: transform;
+}
+
+.blog-card__link span,
+.blog-featured a span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.blog-topic {
+  position: relative;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.blog-search input {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.blog-search input:focus {
+  outline: none;
+}
+
+.blog-article section {
+  scroll-margin-top: 100px;
+}
+
+.blog-toc a {
+  transition:
+    color 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.blog-toc a:hover {
+  padding-left: 5px;
+}
+
+.blog-sidebar__service,
+.blog-article__cta {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
